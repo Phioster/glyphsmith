@@ -49,6 +49,32 @@ import org.phioster.glyphsmith.ui.theme.Term
 import kotlin.math.hypot
 import kotlin.random.Random
 
+/** The workshop as its own part of COLOUR, working on the palette the picture is drawn in. */
+@Composable
+fun PaletteWorkshopPanel(
+    params: org.phioster.glyphsmith.render.RenderSettings,
+    onChange: (org.phioster.glyphsmith.render.RenderSettings) -> Unit,
+    onFromImage: (Int) -> Unit,
+    onExportGradient: (GradientStyle) -> Unit,
+) {
+    if (params.colorMode == org.phioster.glyphsmith.render.ColorMode.SINGLE) {
+        Text(
+            "the picture is drawn in one ink colour — choose PALETTE or SOURCE under colour to work with these",
+            color = Term.Amber,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(vertical = 6.dp),
+        )
+    }
+    val stops = params.activePalette().colors
+    PaletteWorkshopSection(
+        stops = stops,
+        locks = List(stops.size) { params.isStopLocked(it) },
+        onStops = { next -> onChange(params.copy(paletteOverride = next.colors, paletteLocks = next.locks)) },
+        onFromImage = onFromImage,
+        onExportGradient = onExportGradient,
+    )
+}
+
 /** The most colours the plane accepts; beyond that a palette stops being one. */
 private const val MAX_STOPS = 32
 
@@ -66,13 +92,7 @@ fun PaletteWorkshopSection(
     onFromImage: (Int) -> Unit,
     onExportGradient: (GradientStyle) -> Unit,
 ) {
-    var open by remember { mutableStateOf(false) }
-    TerminalButton(
-        label = if (open) "palette workshop ▾" else "palette workshop ▸",
-        onClick = { open = !open },
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-    )
-    if (!open || stops.isEmpty()) return
+    if (stops.isEmpty()) return
 
     var selected by remember { mutableIntStateOf(0) }
     var style by remember { mutableStateOf(GradientStyle.SMOOTH) }

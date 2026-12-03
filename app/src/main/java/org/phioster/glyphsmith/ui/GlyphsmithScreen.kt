@@ -77,6 +77,7 @@ import org.phioster.glyphsmith.ui.panels.AnimPanel
 import org.phioster.glyphsmith.ui.panels.AppPanel
 import org.phioster.glyphsmith.ui.panels.RenderPanel
 import org.phioster.glyphsmith.ui.panels.ColorPanel
+import org.phioster.glyphsmith.ui.panels.PaletteWorkshopPanel
 import org.phioster.glyphsmith.ui.panels.EffectsPanel
 import org.phioster.glyphsmith.ui.panels.LayerPanel
 import org.phioster.glyphsmith.ui.panels.OutputPanel
@@ -94,7 +95,7 @@ import androidx.compose.foundation.text.BasicTextField
 private enum class Tab(val label: String, val parts: List<String> = emptyList()) {
     LOOK("LOOK"),
     RENDER("RENDER", listOf("module", "mapping")),
-    COLOR("COLOUR"),
+    COLOR("COLOUR", listOf("colour", "workshop")),
     EFFECTS("FX", listOf("effects", "layers")),
     MOVE("MOVE"),
     OUTPUT("OUT", listOf("export", "app")),
@@ -363,14 +364,18 @@ fun GlyphsmithScreen(
                     onToggleFavourite = onToggleFavouriteStyle,
                     onImportScreen = onImportScreen,
                 )
-                Tab.COLOR -> ColorPanel(
+                Tab.COLOR -> if (part == 1) PaletteWorkshopPanel(
+                    params = shown,
+                    onChange = changeShown,
+                    onFromImage = { count -> onExtractPalette(count, org.phioster.glyphsmith.anim.QuantizeMethod.MEDIAN_CUT) },
+                    onExportGradient = onExportGradient,
+                ) else ColorPanel(
                     params = shown,
                     onChange = changeShown,
                     onExtractPalette = onExtractPalette,
                     onExportPalette = onExportPalette,
                     onImportPalette = onImportPalette,
                     onKeepPalette = onKeepPalette,
-                    onExportGradient = onExportGradient,
                     imported = state.importedPalettes,
                     onApplyPalette = onApplyPalette,
                     onForgetPalette = onForgetPalette,
