@@ -55,12 +55,13 @@ object Halation {
         val sw = max(1, (w * scale).roundToInt())
         val sh = max(1, (h * scale).roundToInt())
 
-        // The highlights, with a soft knee so the fringe does not switch on at a hard edge.
-        val small = PixelOps.scale(source, sw, sh)
+        // The highlights, sampled down by hand (no Bitmap, so it runs anywhere), with a soft knee
+        // so the fringe does not switch on at a hard edge.
         val knee = params.threshold.coerceIn(0, 100) / 100f
-        val mask = FloatArray(sw * sh) {
-            val l = PixelOps.luminance(small.data[it])
-            ((l - knee) / max(0.02f, 1f - knee)).coerceIn(0f, 1f)
+        val mask = FloatArray(sw * sh) { i ->
+            val x = min(w - 1, ((i % sw + 0.5f) * w / sw).toInt())
+            val y = min(h - 1, ((i / sw + 0.5f) * h / sh).toInt())
+            ((PixelOps.luminance(source.data[y * w + x]) - knee) / max(0.02f, 1f - knee)).coerceIn(0f, 1f)
         }
 
         // Lengths as a share of the width, so preview and export halate the same.
