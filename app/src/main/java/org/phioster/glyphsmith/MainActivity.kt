@@ -119,6 +119,7 @@ class MainActivity : ComponentActivity() {
                         onImportShapeSet = viewModel::importShapeSet,
                         onKeepShapeSet = { viewModel.keepShapeSet(it) },
                         onKeepPalette = { viewModel.keepPalette(it) },
+                        onExportGradient = { viewModel.exportGradient(it) },
                         onMoveLayer = viewModel::moveLayer,
                         onMoveLayerEnd = viewModel::endMoveLayer,
                         onForgetShapeSet = viewModel::forgetShapeSet,
