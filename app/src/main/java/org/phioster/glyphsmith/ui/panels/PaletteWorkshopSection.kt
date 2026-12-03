@@ -108,32 +108,28 @@ fun PaletteWorkshopSection(
     }
 
     Column(Modifier.fillMaxWidth()) {
-        // the strip: number, hex, lightness
-        Row(Modifier.fillMaxWidth().height(64.dp)) {
+        // the strip: hex and lightness, kept low so the plane fits on the same screen
+        Row(Modifier.fillMaxWidth().height(40.dp)) {
             stops.forEachIndexed { i, c ->
                 val lch = Oklch.of(c)
                 val text = if (lch.l > 0.6f) Color.Black else Color.White
                 Box(
                     Modifier
                         .weight(1f)
-                        .height(64.dp)
+                        .height(40.dp)
                         .background(Color(c))
                         .border(if (i == sel) 2.dp else 0.dp, if (i == sel) Color.White else Color.Transparent, RectangleShape)
                         .clickable { selected = i }
-                        .padding(3.dp),
+                        .padding(2.dp),
                 ) {
-                    if (stops.size <= 12) {
-                        Column {
-                            Text("${i + 1}", color = text, style = MaterialTheme.typography.bodySmall)
-                            Text(hexOf(c).drop(1), color = text, style = MaterialTheme.typography.bodySmall)
-                            Text("L ${(lch.l * 100).toInt()}", color = text, style = MaterialTheme.typography.bodySmall)
-                        }
+                    if (stops.size <= 8) {
+                        Text("HEX\nL ${(lch.l * 100).toInt()}".replace("HEX", hexOf(c).drop(1)), color = text, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
         }
         // the gradient those colours make
-        Canvas(Modifier.fillMaxWidth().height(16.dp).padding(top = 4.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(10.dp).padding(top = 2.dp)) {
             val w = size.width.toInt().coerceAtLeast(1)
             val row = PaletteWorkshop.gradient(stops, style, w.coerceAtMost(512), 1)
             val step = size.width / row.size
@@ -142,22 +138,19 @@ fun PaletteWorkshopSection(
             }
         }
 
-        FlowRow(
-            Modifier.fillMaxWidth().padding(top = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            TerminalButton("+ add", enabled = stops.size < MAX_STOPS, onClick = {
+        // one row of short commands
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            TerminalButton("+", enabled = stops.size < MAX_STOPS, modifier = Modifier.weight(1f), onClick = {
                 val c = PaletteWorkshop.added(Oklch.of(stops[sel]).h + 30f, Oklch.of(stops[sel]).l)
                 commit(stops + c, lockList + false, c)
             })
-            TerminalButton("equalize", onClick = { onStops(PaletteWorkshop.equalize(stops, lockList)) })
-            TerminalButton("ramp", onClick = { onStops(PaletteWorkshop.ramp(stops, lockList)) })
-            TerminalButton("shuffle", onClick = {
+            TerminalButton("even", modifier = Modifier.weight(1f), onClick = { onStops(PaletteWorkshop.equalize(stops, lockList)) })
+            TerminalButton("ramp", modifier = Modifier.weight(1f), onClick = { onStops(PaletteWorkshop.ramp(stops, lockList)) })
+            TerminalButton("mix", modifier = Modifier.weight(1f), onClick = {
                 onStops(Stops(Palettes.shuffle(stops, lockList, Random.Default), lockList))
             })
-            TerminalButton("random", onClick = { onStops(PaletteWorkshop.random(stops, lockList, Random.Default)) })
-            TerminalButton("from image", onClick = { onFromImage(stops.size) })
+            TerminalButton("rand", modifier = Modifier.weight(1f), onClick = { onStops(PaletteWorkshop.random(stops, lockList, Random.Default)) })
+            TerminalButton("img", modifier = Modifier.weight(1f), onClick = { onFromImage(stops.size) })
         }
 
         Plane(
@@ -178,13 +171,18 @@ fun PaletteWorkshopSection(
             },
         )
         Text(
-            "drag a dot · tap empty space to add · dot size = saturation",
+            "drag a dot · tap empty space to add · size = saturation",
             color = Term.InkFaint,
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(top = 2.dp, bottom = 6.dp),
         )
 
-        // the selected colour
+        // below the plane one part at a time, so the whole workshop fits on a screen
+        var part by remember { mutableIntStateOf(0) }
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            listOf("colour ${sel + 1}", "harmony", "gradient").forEachIndexed { i, label ->
+                TerminalChip(label, selected = part == i, onClick = { part = i }, modifier = Modifier.weight(1f))
+            }
+        }
         val current = stops[sel]
         val lch = Oklch.of(current)
         fun edit(next: Lch) {
@@ -192,62 +190,57 @@ fun PaletteWorkshopSection(
             val c = Oklch.toArgb(next)
             commit(stops.toMutableList().also { it[sel] = c }, lockList, c)
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(
-                "colour ${sel + 1}",
-                color = Term.Ink,
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f).padding(top = 6.dp),
-            )
-            TerminalButton(
-                label = if (lockList[sel]) "■ locked" else "□ lock",
-                accent = if (lockList[sel]) Term.Amber else Term.Ink,
-                onClick = { onStops(Stops(stops, lockList.toMutableList().also { it[sel] = !it[sel] })) },
-            )
-            TerminalButton("✕", enabled = stops.size > 2, onClick = {
-                selected = (sel - 1).coerceAtLeast(0)
-                onStops(Stops(stops.filterIndexed { i, _ -> i != sel }, lockList.filterIndexed { i, _ -> i != sel }))
-            })
-        }
-        HexColorField(label = "hex", color = current, onColorChange = { c ->
-            if (!lockList[sel]) commit(stops.toMutableList().also { it[sel] = c or (0xFF shl 24) }, lockList, c or (0xFF shl 24))
-        })
-        TerminalSlider("hue", lch.h, 0f..360f, { edit(lch.copy(h = it)) }, valueText = "${lch.h.toInt()}°")
-        TerminalSlider("light", lch.l, 0f..1f, { edit(lch.copy(l = it)) }, valueText = "${(lch.l * 100).toInt()}")
-        TerminalSlider("saturation", lch.c, 0f..0.32f, { edit(lch.copy(c = it)) }, valueText = "${(lch.c * 300).toInt()}")
-
-        Text(
-            "HARMONY FROM COLOUR ${sel + 1}",
-            color = Term.InkDim,
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-        )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Harmony.entries.forEach { kind ->
-                TerminalButton(kind.label, onClick = {
-                    val made = PaletteWorkshop.harmony(current, kind, stops.size.coerceAtLeast(4))
-                    selected = 0
-                    onStops(Stops(made, List(made.size) { false }))
-                })
+        when (part) {
+            0 -> {
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    HexColorField(label = "hex", color = current, modifier = Modifier.weight(1f), onColorChange = { c ->
+                        if (!lockList[sel]) commit(stops.toMutableList().also { it[sel] = c or (0xFF shl 24) }, lockList, c or (0xFF shl 24))
+                    })
+                    TerminalButton(
+                        label = if (lockList[sel]) "■ locked" else "□ lock",
+                        accent = if (lockList[sel]) Term.Amber else Term.Ink,
+                        onClick = { onStops(Stops(stops, lockList.toMutableList().also { it[sel] = !it[sel] })) },
+                    )
+                    TerminalButton("✕", enabled = stops.size > 2, onClick = {
+                        selected = (sel - 1).coerceAtLeast(0)
+                        onStops(Stops(stops.filterIndexed { i, _ -> i != sel }, lockList.filterIndexed { i, _ -> i != sel }))
+                    })
+                }
+                TerminalSlider("hue", lch.h, 0f..360f, { edit(lch.copy(h = it)) }, valueText = "${lch.h.toInt()}°")
+                TerminalSlider("light", lch.l, 0f..1f, { edit(lch.copy(l = it)) }, valueText = "${(lch.l * 100).toInt()}")
+                TerminalSlider("saturation", lch.c, 0f..0.32f, { edit(lch.copy(c = it)) }, valueText = "${(lch.c * 300).toInt()}")
+            }
+            1 -> FlowRow(
+                Modifier.padding(top = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Harmony.entries.forEach { kind ->
+                    TerminalButton(kind.label, onClick = {
+                        val made = PaletteWorkshop.harmony(current, kind, stops.size.coerceAtLeast(4))
+                        selected = 0
+                        onStops(Stops(made, List(made.size) { false }))
+                    })
+                }
+                Text(
+                    "builds a new palette around colour ${sel + 1}",
+                    color = Term.InkFaint,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            else -> Column(Modifier.padding(top = 6.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    GradientStyle.entries.forEach { s ->
+                        TerminalChip(s.label, selected = style == s, onClick = { style = s }, modifier = Modifier.weight(1f))
+                    }
+                }
+                TerminalButton(
+                    "export gradient png",
+                    onClick = { onExportGradient(style) },
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                )
             }
         }
-
-        Text(
-            "GRADIENT",
-            color = Term.InkDim,
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-        )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            GradientStyle.entries.forEach { s ->
-                TerminalChip(s.label, selected = style == s, onClick = { style = s }, modifier = Modifier.weight(1f))
-            }
-        }
-        TerminalButton(
-            "export gradient png",
-            onClick = { onExportGradient(style) },
-            modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 8.dp),
-        )
     }
 }
 
@@ -269,12 +262,20 @@ private fun Plane(
     val grid = Term.InkFaint
     val ring = Color.White
 
+    val inset = with(androidx.compose.ui.platform.LocalDensity.current) { 14.dp.toPx() }
+
+    /** Where a colour sits on the plane, kept [inset] from the edges so no dot is cut off. */
+    fun spot(l: Lch, w: Float, h: Float) = Offset(inset + l.h / 360f * (w - 2 * inset), inset + (1f - l.l) * (h - 2 * inset))
+    fun hueAt(x: Float, w: Float) = ((x - inset) / (w - 2 * inset)).coerceIn(0f, 1f) * 360f
+    fun lightAt(y: Float, h: Float) = (1f - (y - inset) / (h - 2 * inset)).coerceIn(0.02f, 0.98f)
+
     fun dotAt(p: Offset, w: Float, h: Float): Int? {
         var best: Int? = null
         var bestD = Float.MAX_VALUE
         current.forEachIndexed { i, c ->
             val l = Oklch.of(c)
-            val d = hypot(p.x - l.h / 360f * w, p.y - (1f - l.l) * h)
+            val o = spot(l, w, h)
+            val d = hypot(p.x - o.x, p.y - o.y)
             if (d < bestD) { bestD = d; best = i }
         }
         return if (bestD < 28f * 2.5f) best else null
@@ -283,7 +284,7 @@ private fun Plane(
     Canvas(
         Modifier
             .fillMaxWidth()
-            .aspectRatio(1.15f)
+            .aspectRatio(2.2f)
             .padding(top = 8.dp)
             .border(1.dp, Term.InkFaint, RectangleShape)
             .background(Term.Surface)
@@ -291,7 +292,7 @@ private fun Plane(
                 detectTapGestures { p ->
                     val hit = dotAt(p, size.width.toFloat(), size.height.toFloat())
                     if (hit != null) select(hit)
-                    else add(p.x / size.width * 360f, 1f - p.y / size.height)
+                    else add(hueAt(p.x, size.width.toFloat()), lightAt(p.y, size.height.toFloat()))
                 }
             }
             .pointerInput(Unit) {
@@ -306,8 +307,8 @@ private fun Plane(
                 ) { change, _ ->
                     if (dragging != null) {
                         val p = change.position
-                        val hue = (p.x / size.width).coerceIn(0f, 1f) * 360f
-                        val light = (1f - p.y / size.height).coerceIn(0.02f, 0.98f)
+                        val hue = hueAt(p.x, size.width.toFloat())
+                        val light = lightAt(p.y, size.height.toFloat())
                         // the dot re-sorts under the finger, so follow the one now selected
                         move(chosen, hue, light)
                     }
@@ -333,8 +334,8 @@ private fun Plane(
         }
         stops.forEachIndexed { i, c ->
             val l = Oklch.of(c)
-            val center = Offset(l.h / 360f * size.width, (1f - l.l) * size.height)
-            val r = 8.dp.toPx() + l.c * 70.dp.toPx()
+            val center = spot(l, size.width, size.height)
+            val r = 6.dp.toPx() + l.c * 40.dp.toPx()
             drawCircle(Color(c), r, center)
             drawCircle(
                 if (i == selected) ring else ring.copy(alpha = 0.5f),
