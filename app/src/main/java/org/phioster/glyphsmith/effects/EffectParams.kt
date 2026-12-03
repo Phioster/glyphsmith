@@ -181,6 +181,7 @@ enum class EffectId(val wireId: String, val label: String) {
     POST("effect.post-processing", "post"),
     BLUR("effect.blur-sharpen", "blur / sharpen"),
     TINT("effect.tint", "tint"),
+    GRADIENT_MAP("effect.gradient-map", "gradient map"),
     CHROMATIC("effect.chromatic-aberration", "chromatic"),
     GLITCH("effect.jpeg-glitch", "jpeg glitch"),
     SORT("effect.pixel-sort", "pixel sort"),
@@ -252,6 +253,7 @@ data class EffectStack(
     val petrolSheen: PetrolSheenParams = PetrolSheenParams(),
     val crumpledPrint: CrumpledPrintParams = CrumpledPrintParams(),
     val halation: HalationParams = HalationParams(),
+    val gradientMap: GradientMapParams = GradientMapParams(),
     val order: List<EffectId> = EffectId.entries.toList(),
 ) {
     /**

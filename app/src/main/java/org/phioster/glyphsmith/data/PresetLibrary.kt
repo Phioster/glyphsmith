@@ -28,6 +28,7 @@ import org.phioster.glyphsmith.effects.CyanotypeParams
 import org.phioster.glyphsmith.effects.BlueprintParams
 import org.phioster.glyphsmith.effects.HoneycombScreenParams
 import org.phioster.glyphsmith.effects.CrumpledPrintParams
+import org.phioster.glyphsmith.effects.GradientMapParams
 import org.phioster.glyphsmith.effects.HalationParams
 import org.phioster.glyphsmith.effects.PetrolSheenParams
 import org.phioster.glyphsmith.effects.SliceShiftParams
@@ -2341,6 +2342,25 @@ object PresetLibrary {
                 effects = EffectStack(
                     postProcessing = PostProcessingParams(enabled = true, grain = 20, grainKind = GrainKind.FILM, vignette = 30),
                     halation = HalationParams(enabled = true, threshold = 50, radius = 40, strength = 160),
+                ),
+            ),
+        ),
+        pixel(
+            "dusk gradient",
+            PresetStore.CATEGORY_COLOR,
+            // The picture's brightness laid onto one run of colours, night violet to peach: a
+            // gradient map over a fine diffusion, so the bands blend instead of posterising.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.ATKINSON,
+                colorMode = ColorMode.SOURCE,
+                paletteId = "palette.oxide",
+                paletteOverride = FLASH_PARTY,
+                colorDistance = ColorDistance.OKLAB,
+                contrast = 1.15f,
+                effects = EffectStack(
+                    postProcessing = PostProcessingParams(enabled = true, grain = 12, grainKind = GrainKind.FILM, vignette = 20),
+                    gradientMap = GradientMapParams(enabled = true),
                 ),
             ),
         ),
