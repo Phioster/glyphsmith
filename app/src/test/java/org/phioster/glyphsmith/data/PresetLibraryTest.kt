@@ -371,12 +371,14 @@ class PresetLibraryTest {
      *   digest.
      * - **Woodcut** (2026-12-03): ten presets, each woodcut style on paper and as embers. Checked
      *   locally: without them the library hashed to the previous digest exactly.
+     * - `white line cut` and its ember twin went to cell size 1 and line spacing 6, to keep the
+     *   fine edges of the approved draft. Only those two presets changed.
      *
      * If this fails, do the diff. A hash pasted in from the failure message is a test that has
      * been switched off, and the thing it was switched off for is a preset that quietly renders
      * differently.
      */
-    private val digest = "56f60a7e22e86a2b07b55c4a7b45d52080202d12a54dae1d4e816c7acb4900b9"
+    private val digest = "029dc8520a0b9c68718567dfa1c8f4ac6a669fa57c0b53a83a247fc3531ce605"
 
     @Test
     fun `the shipped library is exactly the library that shipped`() {

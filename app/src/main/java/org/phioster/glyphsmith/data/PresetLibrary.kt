@@ -2035,10 +2035,10 @@ object PresetLibrary {
             PresetStore.CATEGORY_PRINT,
             // Woodcut on paper: a black block carved along the edges.
             RenderSettings(
-                cellSize = 2,
+                cellSize = 1,
                 depth = 2,
                 ditherMode = DitherMode.WOODCUT_OUTLINE,
-                modScale = 4,
+                modScale = 6,
                 colorMode = ColorMode.SINGLE,
                 inkColor = WOOD_PAPER,
                 backgroundColor = WOOD_INK,
@@ -2049,10 +2049,10 @@ object PresetLibrary {
             PresetStore.CATEGORY_PRINT,
             // Dark fantasy: the same cut as embers on a black block, glowing like a bonfire.
             RenderSettings(
-                cellSize = 2,
+                cellSize = 1,
                 depth = 4,
                 ditherMode = DitherMode.WOODCUT_OUTLINE,
-                modScale = 4,
+                modScale = 6,
                 colorMode = ColorMode.SINGLE,
                 inkColor = EMBER,
                 backgroundColor = EMBER_BLOCK,
