@@ -493,6 +493,14 @@ class GlyphsmithViewModel(app: Application) : AndroidViewModel(app) {
         _state.value = _state.value.copy(keptShapeSets = shapeSets.remove(name))
     }
 
+    /** The palette in use as a wide strip, saved to Pictures. */
+    fun exportGradient(style: org.phioster.glyphsmith.core.color.GradientStyle) = runExport("gradient") {
+        val colors = edited().activePalette().colors
+        val pixels = org.phioster.glyphsmith.core.color.PaletteWorkshop.gradient(colors, style, GRADIENT_W, GRADIENT_H)
+        val bitmap = Bitmap.createBitmap(pixels, GRADIENT_W, GRADIENT_H, Bitmap.Config.ARGB_8888)
+        withContext(Dispatchers.IO) { exports.image(bitmap, ImageFormat.PNG) }
+    }
+
     /** Writes the palette in use to its own file, so colours can be shared without a look. */
     fun exportPalette() = runExport("palette") {
         val now = edited()
@@ -1291,6 +1299,9 @@ class GlyphsmithViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private companion object {
+        // A 4K-wide strip: wide enough to sample from, short enough to stay a strip.
+        const val GRADIENT_W = 3840
+        const val GRADIENT_H = 540
         const val DEBOUNCE_MS = 90L
         /**
          * Preview budget while a slider is held. The same figure the live camera renders at,

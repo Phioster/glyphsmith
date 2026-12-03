@@ -59,6 +59,7 @@ fun ColorPanel(
     onExportPalette: () -> Unit,
     onImportPalette: (android.net.Uri) -> Unit,
     onKeepPalette: (String) -> Unit,
+    onExportGradient: (org.phioster.glyphsmith.core.color.GradientStyle) -> Unit,
     imported: List<PaletteFile>,
     onApplyPalette: (PaletteFile) -> Unit,
     onForgetPalette: (String) -> Unit,
@@ -112,6 +113,7 @@ fun ColorPanel(
                 onExportPalette = onExportPalette,
                 onImportPalette = onImportPalette,
                 onKeepPalette = onKeepPalette,
+                onExportGradient = onExportGradient,
                 imported = imported,
                 onApplyPalette = onApplyPalette,
                 onForgetPalette = onForgetPalette,
@@ -193,6 +195,7 @@ private fun PaletteSection(
     onExportPalette: () -> Unit,
     onImportPalette: (android.net.Uri) -> Unit,
     onKeepPalette: (String) -> Unit,
+    onExportGradient: (org.phioster.glyphsmith.core.color.GradientStyle) -> Unit,
     imported: List<PaletteFile>,
     onApplyPalette: (PaletteFile) -> Unit,
     onForgetPalette: (String) -> Unit,
@@ -328,6 +331,13 @@ private fun PaletteSection(
             },
         )
 
+        PaletteWorkshopSection(
+            stops = stops,
+            locks = locksFor(stops.size),
+            onStops = { next -> onChange(params.copy(paletteOverride = next.colors, paletteLocks = next.locks)) },
+            onFromImage = { count -> onExtractPalette(count, QuantizeMethod.MEDIAN_CUT) },
+            onExportGradient = onExportGradient,
+        )
         Text(
             "COLORS",
             color = Term.InkDim,
