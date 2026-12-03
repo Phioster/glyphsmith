@@ -16,6 +16,7 @@ import org.phioster.glyphsmith.effects.ChromaticParams
 import org.phioster.glyphsmith.effects.CmykHalftoneParams
 import org.phioster.glyphsmith.effects.DiffractionStarsParams
 import org.phioster.glyphsmith.effects.GlowParams
+import org.phioster.glyphsmith.effects.HalationParams
 import org.phioster.glyphsmith.effects.JpegGlitchParams
 import org.phioster.glyphsmith.effects.LineAxis
 import org.phioster.glyphsmith.effects.InterlaceParams
@@ -134,6 +135,32 @@ internal fun BlurSharpenSection(
             color = Term.InkFaint,
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
+@Composable
+internal fun HalationSection(params: HalationParams, move: MoveHandler, onChange: (HalationParams) -> Unit) {
+    EffectSection("halation", params.enabled, move, { onChange(params.copy(enabled = it)) }) {
+        TerminalSlider(
+            "threshold", params.threshold.toFloat(), 0f..100f,
+            { onChange(params.copy(threshold = it.toInt())) },
+            valueText = "${params.threshold}/100",
+        )
+        TerminalSlider(
+            "reach", params.radius.toFloat(), 1f..100f,
+            { onChange(params.copy(radius = it.toInt())) },
+            valueText = "${params.radius}/100",
+        )
+        TerminalSlider(
+            "strength", params.strength.toFloat(), 0f..300f,
+            { onChange(params.copy(strength = it.toInt())) },
+            valueText = "${params.strength}",
+        )
+        HexColorField(
+            label = "fringe colour",
+            color = params.color,
+            onColorChange = { onChange(params.copy(color = it)) },
         )
     }
 }

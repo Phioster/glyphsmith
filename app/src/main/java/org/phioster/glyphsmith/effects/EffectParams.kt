@@ -194,6 +194,7 @@ enum class EffectId(val wireId: String, val label: String) {
     DEPTH("effect.color-depth", "colour depth"),
     DITHER("effect.blue-noise-dither", "blue noise"),
     GLOW("effect.glow", "glow"),
+    HALATION("effect.halation", "halation"),
     CONTOUR("effect.contour-lines", "contour lines"),
     ANALOG("effect.analog-error", "analog error"),
     WARP("effect.crt-warp", "crt warp"),
@@ -250,6 +251,7 @@ data class EffectStack(
     val honeycomb: HoneycombScreenParams = HoneycombScreenParams(),
     val petrolSheen: PetrolSheenParams = PetrolSheenParams(),
     val crumpledPrint: CrumpledPrintParams = CrumpledPrintParams(),
+    val halation: HalationParams = HalationParams(),
     val order: List<EffectId> = EffectId.entries.toList(),
 ) {
     /**

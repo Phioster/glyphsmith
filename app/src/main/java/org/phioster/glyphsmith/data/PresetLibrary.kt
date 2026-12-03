@@ -28,6 +28,7 @@ import org.phioster.glyphsmith.effects.CyanotypeParams
 import org.phioster.glyphsmith.effects.BlueprintParams
 import org.phioster.glyphsmith.effects.HoneycombScreenParams
 import org.phioster.glyphsmith.effects.CrumpledPrintParams
+import org.phioster.glyphsmith.effects.HalationParams
 import org.phioster.glyphsmith.effects.PetrolSheenParams
 import org.phioster.glyphsmith.effects.SliceShiftParams
 import org.phioster.glyphsmith.effects.SortAxis
@@ -2321,6 +2322,25 @@ object PresetLibrary {
                 effects = EffectStack(
                     postProcessing = PostProcessingParams(enabled = true, saturation = 115, grain = 30, grainKind = GrainKind.FILM, vignette = 45),
                     glow = GlowParams(enabled = true, threshold = 75, radius = 60, intensity = 240),
+                ),
+            ),
+        ),
+        pixel(
+            "night film",
+            PresetStore.CATEGORY_COLOR,
+            // Colour film shot at night: every lamp and every lit hand wears a red-orange halo
+            // where the light bounced back through the film, on fine grain.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.ATKINSON,
+                colorMode = ColorMode.SOURCE,
+                paletteId = "palette.oxide",
+                paletteOverride = FLASH_PARTY,
+                colorDistance = ColorDistance.OKLAB,
+                contrast = 1.15f,
+                effects = EffectStack(
+                    postProcessing = PostProcessingParams(enabled = true, grain = 20, grainKind = GrainKind.FILM, vignette = 30),
+                    halation = HalationParams(enabled = true, threshold = 50, radius = 40, strength = 160),
                 ),
             ),
         ),

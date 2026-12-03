@@ -163,6 +163,7 @@ class PresetLibraryTest {
         dark fantasy|COLOR|PurePixel|STUCKI
         alien core|COLOR|PurePixel|BAYER_4
         indie sleaze|COLOR|PurePixel|ATKINSON
+        night film|COLOR|PurePixel|ATKINSON
         analog horror|GLITCH|PurePixel|FLOYD_STEINBERG
         giallo|COLOR|PurePixel|FLOYD_STEINBERG
         weirdcore|GLITCH|PurePixel|BAYER_4
@@ -378,12 +379,15 @@ class PresetLibraryTest {
      *   fine edges of the approved draft. Only those two presets changed.
      * - `dark fantasy`, `alien core` and `indie sleaze` (2026-12-03) joined, each the Glyphsmith
      *   half of a Flaresmith look of the same name. Only inserted: no other preset changed.
+     * - **Halation** (2026-12-03): every preset gains a switched-off `"halation"` block and
+     *   `effect.halation` in its order, after the glow. Checked locally: with both stripped the
+     *   library hashed to the previous digest exactly. `night film` joined to show it.
      *
      * If this fails, do the diff. A hash pasted in from the failure message is a test that has
      * been switched off, and the thing it was switched off for is a preset that quietly renders
      * differently.
      */
-    private val digest = "8ae01005ef423ede143d22e79cddbb41ee9c7003d8472ab9a3afd12638600736"
+    private val digest = "072e25a320c944fb5bdcec36ae82451f9c7383120f3eb9fcbfe1c6ae5bbcb377"
 
     @Test
     fun `the shipped library is exactly the library that shipped`() {
@@ -423,8 +427,8 @@ class PresetLibraryTest {
     /** Counted separately from the fingerprint so a miscount says so in one number. */
     @Test
     fun `the library is the size it was`() {
-        assertEquals("built-in presets", 169, presets.size)
-        assertEquals("curated presets", 163, curated.size)
+        assertEquals("built-in presets", 170, presets.size)
+        assertEquals("curated presets", 164, curated.size)
         assertEquals("bench presets", 6, lab.size)
     }
 
