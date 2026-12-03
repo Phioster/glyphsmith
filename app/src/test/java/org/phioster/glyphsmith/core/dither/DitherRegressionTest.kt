@@ -164,7 +164,7 @@ class DitherRegressionTest {
         DitherMode.WOODCUT_PARALLEL to "fba85c3ebb699ff0",
         DitherMode.WOODCUT_CONTOUR to "c617cb5b1517844c",
         DitherMode.WOODCUT_CROSSHATCH to "f0acff10de3196d9",
-        DitherMode.WOODCUT_OUTLINE to "d42bed0c93203e37",
+        DitherMode.WOODCUT_OUTLINE to "577252fa3450d327", // 2026-12-03: edges measured from the median, as in the approved draft
         DitherMode.WOODCUT_BLOCK to "d27681d58f530bb2",
     )
 

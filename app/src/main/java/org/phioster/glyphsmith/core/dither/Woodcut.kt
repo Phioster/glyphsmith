@@ -101,7 +101,7 @@ object Woodcut {
         val soft = blur(lum, cols, rows, max(1f, p * 0.2f))
         val edge = edges(soft, cols, rows)
         val w = weight(o)
-        val limit = 0.35f * (2f - w)
+        val limit = 0.28f * (2f - w)
         val carved = BooleanArray(cols * rows) { edge[it] > limit }
         val grown = carved.copyOf()
         for (y in 0 until rows) for (x in 0 until cols) {
@@ -181,7 +181,7 @@ object Woodcut {
         return (h ushr 8) / 16777216f
     }
 
-    /** Edge strength (Sobel), scaled by the strongest 1 % but never so far that a soft ramp counts as an edge. */
+    /** Edge strength (Sobel) between the typical cell (0) and the strongest 1 % (1); an even ramp has no edges. */
     private fun edges(g: FloatArray, cols: Int, rows: Int): FloatArray {
         fun at(x: Int, y: Int) = g[y.coerceIn(0, rows - 1) * cols + x.coerceIn(0, cols - 1)]
         val e = FloatArray(cols * rows)
@@ -193,8 +193,9 @@ object Woodcut {
             e[y * cols + x] = sqrt(gx * gx + gy * gy)
         }
         val sorted = e.copyOf().also { it.sort() }
-        val top = max(1.5f, sorted[min(sorted.size - 1, (sorted.size * 0.99f).toInt())])
-        for (i in e.indices) e[i] /= top
+        val floor = sorted[sorted.size / 2]
+        val top = max(floor + 1e-4f, sorted[min(sorted.size - 1, (sorted.size * 0.99f).toInt())])
+        for (i in e.indices) e[i] = ((e[i] - floor) / (top - floor)).coerceAtLeast(0f)
         return e
     }
 
