@@ -164,6 +164,8 @@ class PresetLibraryTest {
         alien core|COLOR|PurePixel|BAYER_4
         indie sleaze|COLOR|PurePixel|ATKINSON
         night film|COLOR|PurePixel|ATKINSON
+        instant film|COLOR|PurePixel|ATKINSON
+        instant print|COLOR|PurePixel|ATKINSON
         infrared|COLOR|PurePixel|ATKINSON
         dusk gradient|COLOR|PurePixel|ATKINSON
         analog horror|GLITCH|PurePixel|FLOYD_STEINBERG
@@ -389,12 +391,15 @@ class PresetLibraryTest {
      *   exactly. `dusk gradient` joined to show it.
      * - **Infrared** (2026-12-03): `infrared` inserted before `dusk gradient`, the half of a
      *   Flaresmith look of the same name. Only inserted: no other preset changed.
+     * - **Instant frame** (2026-12-03): every preset gains a switched-off `"instantFrame"` block
+     *   and `effect.instant-frame` at the end of its order. Stripped, the library hashed to the
+     *   infrared digest exactly. `instant film` and `instant print` (the same, framed) joined.
      *
      * If this fails, do the diff. A hash pasted in from the failure message is a test that has
      * been switched off, and the thing it was switched off for is a preset that quietly renders
      * differently.
      */
-    private val digest = "e1a85cfc5699778fa6fc2dba4aaf7fb73f4f9d297750a8854ca7c0287c18cf08"
+    private val digest = "2288b6761c1b80bfeee8d8b0c369b1ad793e2bf311ce8cabbb4d3b99a54fa9f7"
 
     @Test
     fun `the shipped library is exactly the library that shipped`() {
@@ -434,8 +439,8 @@ class PresetLibraryTest {
     /** Counted separately from the fingerprint so a miscount says so in one number. */
     @Test
     fun `the library is the size it was`() {
-        assertEquals("built-in presets", 172, presets.size)
-        assertEquals("curated presets", 166, curated.size)
+        assertEquals("built-in presets", 174, presets.size)
+        assertEquals("curated presets", 168, curated.size)
         assertEquals("bench presets", 6, lab.size)
     }
 

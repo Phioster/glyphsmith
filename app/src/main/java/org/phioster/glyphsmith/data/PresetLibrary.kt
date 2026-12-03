@@ -30,6 +30,7 @@ import org.phioster.glyphsmith.effects.HoneycombScreenParams
 import org.phioster.glyphsmith.effects.CrumpledPrintParams
 import org.phioster.glyphsmith.effects.GradientMapParams
 import org.phioster.glyphsmith.effects.HalationParams
+import org.phioster.glyphsmith.effects.InstantFrameParams
 import org.phioster.glyphsmith.effects.PetrolSheenParams
 import org.phioster.glyphsmith.effects.SliceShiftParams
 import org.phioster.glyphsmith.effects.SortAxis
@@ -197,6 +198,16 @@ object PresetLibrary {
     ).map { it.toInt() }
 
     /** What a cheap flash leaves of a party: black, skin from shadow to blown white, hot reds, one cold shadow. */
+    /**
+     * Instant film: lifted cool blacks to cream, two reds for a photo's strong reds, and two dusty
+     * pinks for the faded reds a picture from Flaresmith arrives with.
+     */
+    private val INSTANT = listOf(
+        0xFF1C2628, 0xFF2A3636, 0xFF3C4A48, 0xFF5E625A, 0xFF7E7666, 0xFF9A8A74,
+        0xFFBCAA8E, 0xFFE2D2B4, 0xFFF0E4C8, 0xFFFAF2DE, 0xFF7A2A26, 0xFFB0443A,
+        0xFFC88478, 0xFFDCA898,
+    ).map { it.toInt() }
+
     /**
      * Infrared false colour: teal shadows, crimson to pale pink for the lit parts. A palette to
      * dither onto, so a picture Flaresmith already coloured this way comes through as it was.
@@ -2351,6 +2362,42 @@ object PresetLibrary {
                 effects = EffectStack(
                     postProcessing = PostProcessingParams(enabled = true, grain = 20, grainKind = GrainKind.FILM, vignette = 30),
                     halation = HalationParams(enabled = true, threshold = 50, radius = 40, strength = 160),
+                ),
+            ),
+        ),
+        pixel(
+            "instant film",
+            PresetStore.CATEGORY_COLOR,
+            // An instant print: lifted blacks with a cool shadow, creamy light, muted reds, a soft
+            // halo round the flash-lit parts. The half of Flaresmith's look; `instant print` is it on the card.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.ATKINSON,
+                colorMode = ColorMode.SOURCE,
+                paletteId = "palette.oxide",
+                paletteOverride = INSTANT,
+                colorDistance = ColorDistance.OKLAB,
+                effects = EffectStack(
+                    postProcessing = PostProcessingParams(enabled = true, grain = 14, grainKind = GrainKind.FILM, vignette = 25),
+                    halation = HalationParams(enabled = true, threshold = 55, radius = 30, strength = 70),
+                ),
+            ),
+        ),
+        pixel(
+            "instant print",
+            PresetStore.CATEGORY_COLOR,
+            // `instant film` mounted on the card: paper at the sides and top, a wide strip below.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.ATKINSON,
+                colorMode = ColorMode.SOURCE,
+                paletteId = "palette.oxide",
+                paletteOverride = INSTANT,
+                colorDistance = ColorDistance.OKLAB,
+                effects = EffectStack(
+                    postProcessing = PostProcessingParams(enabled = true, grain = 14, grainKind = GrainKind.FILM, vignette = 25),
+                    halation = HalationParams(enabled = true, threshold = 55, radius = 30, strength = 70),
+                    instantFrame = InstantFrameParams(enabled = true),
                 ),
             ),
         ),

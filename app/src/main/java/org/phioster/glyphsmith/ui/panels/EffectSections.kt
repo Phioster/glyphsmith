@@ -17,6 +17,7 @@ import org.phioster.glyphsmith.effects.CmykHalftoneParams
 import org.phioster.glyphsmith.effects.DiffractionStarsParams
 import org.phioster.glyphsmith.effects.GlowParams
 import org.phioster.glyphsmith.effects.HalationParams
+import org.phioster.glyphsmith.effects.InstantFrameParams
 import org.phioster.glyphsmith.effects.JpegGlitchParams
 import org.phioster.glyphsmith.effects.LineAxis
 import org.phioster.glyphsmith.effects.InterlaceParams
@@ -159,6 +160,27 @@ internal fun HalationSection(params: HalationParams, move: MoveHandler, onChange
         )
         HexColorField(
             label = "fringe colour",
+            color = params.color,
+            onColorChange = { onChange(params.copy(color = it)) },
+        )
+    }
+}
+
+@Composable
+internal fun InstantFrameSection(params: InstantFrameParams, move: MoveHandler, onChange: (InstantFrameParams) -> Unit) {
+    EffectSection("instant frame", params.enabled, move, { onChange(params.copy(enabled = it)) }) {
+        TerminalSlider(
+            "border", params.border.toFloat(), 0f..20f,
+            { onChange(params.copy(border = it.toInt())) },
+            valueText = "${params.border}%",
+        )
+        TerminalSlider(
+            "bottom", params.bottom.toFloat(), 0f..40f,
+            { onChange(params.copy(bottom = it.toInt())) },
+            valueText = "${params.bottom}%",
+        )
+        HexColorField(
+            label = "paper",
             color = params.color,
             onColorChange = { onChange(params.copy(color = it)) },
         )

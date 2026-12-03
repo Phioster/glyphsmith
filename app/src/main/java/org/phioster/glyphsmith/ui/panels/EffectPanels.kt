@@ -88,6 +88,7 @@ internal fun EffectControls(
 
         EffectId.GLOW -> GlowSection(fx.glow, move) { p -> update { copy(glow = p) } }
         EffectId.HALATION -> HalationSection(fx.halation, move) { p -> update { copy(halation = p) } }
+        EffectId.FRAME -> InstantFrameSection(fx.instantFrame, move) { p -> update { copy(instantFrame = p) } }
 
         EffectId.CONTOUR ->
             ContourLinesSection(fx.contourLines, move) { p -> update { copy(contourLines = p) } }
