@@ -38,6 +38,7 @@ internal object EffectPasses {
         EffectId.POST -> PostProcessing.pass
         EffectId.BLUR -> BlurSharpen.pass
         EffectId.TINT -> Tint.pass
+        EffectId.GRADIENT_MAP -> GradientMap.pass
         EffectId.CHROMATIC -> Chromatic.pass
         EffectId.GLITCH -> JpegGlitch.pass
         EffectId.SORT -> PixelSort.pass

@@ -33,6 +33,8 @@ internal fun EffectControls(
     fx: EffectStack,
     move: MoveHandler,
     onChange: (EffectStack) -> Unit,
+    /** The picture's palette, for the effects that can borrow it. */
+    palette: List<Int> = emptyList(),
 ) {
     fun update(block: EffectStack.() -> EffectStack) = onChange(fx.block())
 
@@ -44,6 +46,9 @@ internal fun EffectControls(
             BlurSharpenSection(fx.blurSharpen, move) { p -> update { copy(blurSharpen = p) } }
 
         EffectId.TINT -> TintSection(fx.tint, move) { p -> update { copy(tint = p) } }
+
+        EffectId.GRADIENT_MAP ->
+            GradientMapSection(fx.gradientMap, palette, move) { p -> update { copy(gradientMap = p) } }
 
         EffectId.CHROMATIC ->
             ChromaticSection(fx.chromatic, move) { p -> update { copy(chromatic = p) } }

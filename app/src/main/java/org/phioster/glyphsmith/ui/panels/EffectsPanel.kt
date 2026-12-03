@@ -87,6 +87,7 @@ fun EffectsPanel(
                     onMove = { delta -> onChange(params.copy(effects = EffectChain.reorder(fx, id, delta))) },
                 ),
                 onChange = { changed -> onChange(params.copy(effects = changed)) },
+                palette = params.activePalette().colors,
             )
         }
 
@@ -117,6 +118,7 @@ fun EffectsPanel(
                     fx = fx,
                     move = MoveHandler(canMoveUp = false, canMoveDown = false, onMove = {}),
                     onChange = { changed -> onChange(params.copy(effects = changed)) },
+                    palette = params.activePalette().colors,
                 )
             }
         }
