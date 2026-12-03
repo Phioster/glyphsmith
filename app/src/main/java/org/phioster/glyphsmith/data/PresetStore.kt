@@ -280,6 +280,7 @@ class PresetStore(context: Context) {
             -> CATEGORY_PATTERN
 
             DitherCategory.POLYGON -> CATEGORY_GEOMETRY
+            DitherCategory.WOODCUT -> CATEGORY_PRINT
             DitherCategory.GLITCH -> CATEGORY_GLITCH
 
             // BASIC is [DitherMode.NONE] alone — no dithering at all. There is no dither family

@@ -96,6 +96,12 @@ object PresetLibrary {
      * hold a colour that lies between its entries, so a box of muted earths alone turns a bright
      * red into orange. The rest are earths, skin, greys and white.
      */
+    /** Woodcut colours: printing ink, aged paper, and an ember on a black block. */
+    private val WOOD_INK = 0xFF20160F.toInt()
+    private val WOOD_PAPER = 0xFFE9DCBD.toInt()
+    private val EMBER = 0xFFFFB45C.toInt()
+    private val EMBER_BLOCK = 0xFF0B0806.toInt()
+
     private val PAINT_BOX = listOf(
         0xFFE0181F, 0xFFF26A1B, 0xFFF7C91E, 0xFF2FB24A, 0xFF1560D8, 0xFF7B2FA8, 0xFFE8509C, 0xFF000000,
         0xFF0B0A0C, 0xFF1F1A1C, 0xFF2B1D14, 0xFF16263A, 0xFF1F3324, 0xFF4A2A1A, 0xFF5E1F1C, 0xFF3A3F47,
@@ -1928,6 +1934,161 @@ object PresetLibrary {
                     tint = TintParams(enabled = true, color = 0xFFFFB070.toInt(), amount = 10),
                     glow = GlowParams(enabled = true, threshold = 78, radius = 60, intensity = 220),
                     blurSharpen = BlurSharpenParams(enabled = true, amount = 15, radius = 2),
+                ),
+            ),
+        ),
+        pixel(
+            "woodcut lines",
+            PresetStore.CATEGORY_PRINT,
+            // Woodcut on paper: engraved lines that swell with the form.
+            RenderSettings(
+                cellSize = 2,
+                depth = 2,
+                ditherMode = DitherMode.WOODCUT_PARALLEL,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = WOOD_PAPER,
+                backgroundColor = WOOD_INK,
+            ),
+        ),
+        pixel(
+            "woodcut lines ember",
+            PresetStore.CATEGORY_PRINT,
+            // Dark fantasy: the same cut as embers on a black block, glowing like a bonfire.
+            RenderSettings(
+                cellSize = 2,
+                depth = 4,
+                ditherMode = DitherMode.WOODCUT_PARALLEL,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = EMBER,
+                backgroundColor = EMBER_BLOCK,
+                effects = EffectStack(
+                    glow = GlowParams(enabled = true, threshold = 30, radius = 60, intensity = 520),
+                ),
+            ),
+        ),
+        pixel(
+            "woodcut contour",
+            PresetStore.CATEGORY_PRINT,
+            // Woodcut on paper: cuts running around the shapes.
+            RenderSettings(
+                cellSize = 2,
+                depth = 2,
+                ditherMode = DitherMode.WOODCUT_CONTOUR,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = WOOD_PAPER,
+                backgroundColor = WOOD_INK,
+            ),
+        ),
+        pixel(
+            "woodcut contour ember",
+            PresetStore.CATEGORY_PRINT,
+            // Dark fantasy: the same cut as embers on a black block, glowing like a bonfire.
+            RenderSettings(
+                cellSize = 2,
+                depth = 4,
+                ditherMode = DitherMode.WOODCUT_CONTOUR,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = EMBER,
+                backgroundColor = EMBER_BLOCK,
+                effects = EffectStack(
+                    glow = GlowParams(enabled = true, threshold = 30, radius = 60, intensity = 520),
+                ),
+            ),
+        ),
+        pixel(
+            "woodcut hatch",
+            PresetStore.CATEGORY_PRINT,
+            // Woodcut on paper: hatching that thickens in the shadows.
+            RenderSettings(
+                cellSize = 2,
+                depth = 2,
+                ditherMode = DitherMode.WOODCUT_CROSSHATCH,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = WOOD_PAPER,
+                backgroundColor = WOOD_INK,
+            ),
+        ),
+        pixel(
+            "woodcut hatch ember",
+            PresetStore.CATEGORY_PRINT,
+            // Dark fantasy: the same cut as embers on a black block, glowing like a bonfire.
+            RenderSettings(
+                cellSize = 2,
+                depth = 4,
+                ditherMode = DitherMode.WOODCUT_CROSSHATCH,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = EMBER,
+                backgroundColor = EMBER_BLOCK,
+                effects = EffectStack(
+                    glow = GlowParams(enabled = true, threshold = 30, radius = 60, intensity = 520),
+                ),
+            ),
+        ),
+        pixel(
+            "white line cut",
+            PresetStore.CATEGORY_PRINT,
+            // Woodcut on paper: a black block carved along the edges.
+            RenderSettings(
+                cellSize = 2,
+                depth = 2,
+                ditherMode = DitherMode.WOODCUT_OUTLINE,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = WOOD_PAPER,
+                backgroundColor = WOOD_INK,
+            ),
+        ),
+        pixel(
+            "white line cut ember",
+            PresetStore.CATEGORY_PRINT,
+            // Dark fantasy: the same cut as embers on a black block, glowing like a bonfire.
+            RenderSettings(
+                cellSize = 2,
+                depth = 4,
+                ditherMode = DitherMode.WOODCUT_OUTLINE,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = EMBER,
+                backgroundColor = EMBER_BLOCK,
+                effects = EffectStack(
+                    glow = GlowParams(enabled = true, threshold = 30, radius = 60, intensity = 520),
+                ),
+            ),
+        ),
+        pixel(
+            "woodcut block",
+            PresetStore.CATEGORY_PRINT,
+            // Woodcut on paper: three flat tones, the middle one chiselled.
+            RenderSettings(
+                cellSize = 2,
+                depth = 2,
+                ditherMode = DitherMode.WOODCUT_BLOCK,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = WOOD_PAPER,
+                backgroundColor = WOOD_INK,
+            ),
+        ),
+        pixel(
+            "woodcut block ember",
+            PresetStore.CATEGORY_PRINT,
+            // Dark fantasy: the same cut as embers on a black block, glowing like a bonfire.
+            RenderSettings(
+                cellSize = 2,
+                depth = 4,
+                ditherMode = DitherMode.WOODCUT_BLOCK,
+                modScale = 4,
+                colorMode = ColorMode.SINGLE,
+                inkColor = EMBER,
+                backgroundColor = EMBER_BLOCK,
+                effects = EffectStack(
+                    glow = GlowParams(enabled = true, threshold = 30, radius = 60, intensity = 520),
                 ),
             ),
         ),

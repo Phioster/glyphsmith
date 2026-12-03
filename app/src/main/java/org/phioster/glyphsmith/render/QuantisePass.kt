@@ -3,6 +3,7 @@ package org.phioster.glyphsmith.render
 import org.phioster.glyphsmith.anim.Temporal
 import kotlin.math.max
 import org.phioster.glyphsmith.core.dither.Riemersma
+import org.phioster.glyphsmith.core.dither.Woodcut
 import org.phioster.glyphsmith.core.dither.Regions
 import org.phioster.glyphsmith.core.dither.PatternOptions
 import org.phioster.glyphsmith.core.dither.FractalDiffuse
@@ -183,6 +184,10 @@ object QuantisePass {
 
         DitherMode.VORTEX_DIFFUSION ->
             Directional.spiral(lumaGrid, cols, rows, levels, strength)
+
+        DitherMode.WOODCUT_PARALLEL, DitherMode.WOODCUT_CONTOUR, DitherMode.WOODCUT_CROSSHATCH,
+        DitherMode.WOODCUT_OUTLINE, DitherMode.WOODCUT_BLOCK,
+        -> Woodcut.quantise(mode, lumaGrid, cols, rows, levels, pattern)
 
         else -> Regions.quantise(mode, lumaGrid, cols, rows, levels, pattern)
     }

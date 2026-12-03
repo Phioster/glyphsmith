@@ -18,6 +18,7 @@ enum class DitherCategory(val label: String) {
     POLYGON("Polygon"),
     GLITCH("Glitch"),
     SPECIAL("Special"),
+    WOODCUT("Woodcut"),
 }
 
 /**
@@ -107,6 +108,11 @@ enum class DitherMode {
     CONTRAST_AWARE_X,
     CONTRAST_AWARE_Y,
     VORTEX_DIFFUSION,
+    WOODCUT_PARALLEL,
+    WOODCUT_CONTOUR,
+    WOODCUT_CROSSHATCH,
+    WOODCUT_OUTLINE,
+    WOODCUT_BLOCK,
 
     // Modulated diffusion: a surface displaces the decision and the error still spreads.
     // Appended, so no existing constant's ordinal moves.
@@ -206,6 +212,11 @@ enum class DitherMode {
             CONTRAST_AWARE_X -> "Contrast Aware X"
             CONTRAST_AWARE_Y -> "Contrast Aware Y"
             VORTEX_DIFFUSION -> "Vortex Diffusion"
+            WOODCUT_PARALLEL -> "Woodcut Lines"
+            WOODCUT_CONTOUR -> "Woodcut Contour"
+            WOODCUT_CROSSHATCH -> "Woodcut Hatch"
+            WOODCUT_OUTLINE -> "White Line Cut"
+            WOODCUT_BLOCK -> "Woodcut Block"
         }
 
     /**
@@ -257,5 +268,8 @@ enum class DitherMode {
             -> DitherCategory.SPECIAL
 
             TRI_POLY, HEXA_POLY, PENTA_POLY, LOW_POLY -> DitherCategory.POLYGON
+
+            WOODCUT_PARALLEL, WOODCUT_CONTOUR, WOODCUT_CROSSHATCH, WOODCUT_OUTLINE, WOODCUT_BLOCK,
+            -> DitherCategory.WOODCUT
         }
 }

@@ -118,6 +118,11 @@ object DitherModeIds : WireIdSerializer<DitherMode>(
             DitherMode.CONTRAST_AWARE_X -> "dither.contrast-aware-x"
             DitherMode.CONTRAST_AWARE_Y -> "dither.contrast-aware-y"
             DitherMode.VORTEX_DIFFUSION -> "dither.vortex-diffusion"
+            DitherMode.WOODCUT_PARALLEL -> "dither.woodcut-lines"
+            DitherMode.WOODCUT_CONTOUR -> "dither.woodcut-contour"
+            DitherMode.WOODCUT_CROSSHATCH -> "dither.woodcut-hatch"
+            DitherMode.WOODCUT_OUTLINE -> "dither.woodcut-white-line"
+            DitherMode.WOODCUT_BLOCK -> "dither.woodcut-block"
         }
     },
 )

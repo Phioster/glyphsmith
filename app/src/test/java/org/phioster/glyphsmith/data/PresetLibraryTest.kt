@@ -140,6 +140,16 @@ class PresetLibraryTest {
         dreamcore|COLOR|PurePixel|FLOYD_STEINBERG
         holo foil|COLOR|PurePixel|FLOYD_STEINBERG
         analog film|COLOR|PurePixel|FLOYD_STEINBERG
+        woodcut lines|PRINT|PurePixel|WOODCUT_PARALLEL
+        woodcut lines ember|PRINT|PurePixel|WOODCUT_PARALLEL
+        woodcut contour|PRINT|PurePixel|WOODCUT_CONTOUR
+        woodcut contour ember|PRINT|PurePixel|WOODCUT_CONTOUR
+        woodcut hatch|PRINT|PurePixel|WOODCUT_CROSSHATCH
+        woodcut hatch ember|PRINT|PurePixel|WOODCUT_CROSSHATCH
+        white line cut|PRINT|PurePixel|WOODCUT_OUTLINE
+        white line cut ember|PRINT|PurePixel|WOODCUT_OUTLINE
+        woodcut block|PRINT|PurePixel|WOODCUT_BLOCK
+        woodcut block ember|PRINT|PurePixel|WOODCUT_BLOCK
         cyanotype|PRINT|PurePixel|FLOYD_STEINBERG
         technical drawing|PRINT|PurePixel|FLOYD_STEINBERG
         hex screen|PRINT|PurePixel|FLOYD_STEINBERG
@@ -359,12 +369,14 @@ class PresetLibraryTest {
      * - `cyanotype`, `technical drawing`, `hex screen`, `crumpled flyer` and `oil slick` joined, one
      *   for each print effect. Checked locally: without them the library hashed to the previous
      *   digest.
+     * - **Woodcut** (2026-12-03): ten presets, each woodcut style on paper and as embers. Checked
+     *   locally: without them the library hashed to the previous digest exactly.
      *
      * If this fails, do the diff. A hash pasted in from the failure message is a test that has
      * been switched off, and the thing it was switched off for is a preset that quietly renders
      * differently.
      */
-    private val digest = "c1510f87449a2736bf470ca3a158c7a1642070b4b139f6d1ac1be3e8bad8a04d"
+    private val digest = "56f60a7e22e86a2b07b55c4a7b45d52080202d12a54dae1d4e816c7acb4900b9"
 
     @Test
     fun `the shipped library is exactly the library that shipped`() {
@@ -404,8 +416,8 @@ class PresetLibraryTest {
     /** Counted separately from the fingerprint so a miscount says so in one number. */
     @Test
     fun `the library is the size it was`() {
-        assertEquals("built-in presets", 156, presets.size)
-        assertEquals("curated presets", 150, curated.size)
+        assertEquals("built-in presets", 166, presets.size)
+        assertEquals("curated presets", 160, curated.size)
         assertEquals("bench presets", 6, lab.size)
     }
 
