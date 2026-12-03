@@ -136,8 +136,11 @@ object Layers {
      * and by having a picture of its own, so nothing new has to be stored in a look.
      */
     fun withHandedLight(layers: List<Layer>, light: Layer, asSent: Layer? = null): List<Layer> =
-        layers.filterNot { (it.name == HANDED_LIGHT || it.name == HANDED_PICTURE) && it.image.isNotEmpty() } +
-            listOfNotNull(asSent, light)
+        withoutHanded(layers) + listOfNotNull(asSent, light)
+
+    /** [layers] without what an earlier handover left: its light and the picture as sent. */
+    fun withoutHanded(layers: List<Layer>): List<Layer> =
+        layers.filterNot { (it.name == HANDED_LIGHT || it.name == HANDED_PICTURE) && it.image.isNotEmpty() }
 
     /**
      * The picture as the sender showed it, colours and all, lying under the handed light and
