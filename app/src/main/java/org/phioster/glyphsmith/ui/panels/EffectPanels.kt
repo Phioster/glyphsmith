@@ -82,6 +82,7 @@ internal fun EffectControls(
             BlueNoiseSection(fx.blueNoise, move) { p -> update { copy(blueNoise = p) } }
 
         EffectId.GLOW -> GlowSection(fx.glow, move) { p -> update { copy(glow = p) } }
+        EffectId.HALATION -> HalationSection(fx.halation, move) { p -> update { copy(halation = p) } }
 
         EffectId.CONTOUR ->
             ContourLinesSection(fx.contourLines, move) { p -> update { copy(contourLines = p) } }
