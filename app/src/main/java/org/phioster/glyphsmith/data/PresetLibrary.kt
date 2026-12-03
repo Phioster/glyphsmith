@@ -197,6 +197,15 @@ object PresetLibrary {
     ).map { it.toInt() }
 
     /** What a cheap flash leaves of a party: black, skin from shadow to blown white, hot reds, one cold shadow. */
+    /**
+     * Infrared false colour: teal shadows, crimson to pale pink for the lit parts. A palette to
+     * dither onto, so a picture Flaresmith already coloured this way comes through as it was.
+     */
+    private val AEROCHROME = listOf(
+        0xFF03161C, 0xFF0A2E36, 0xFF0E4A52, 0xFF2A6E74, 0xFF5A1030,
+        0xFF9A1E4E, 0xFFE8336E, 0xFFFF86B4, 0xFFFFC2D8, 0xFFFFF0F4,
+    ).map { it.toInt() }
+
     private val FLASH_PARTY = listOf(
         0xFF000000, 0xFF1A1210, 0xFF3E2A24, 0xFF6E4A3C, 0xFFA87A64, 0xFFE0B8A0, 0xFFFFF0E4, 0xFFFFFFFF,
         0xFF5A0A10, 0xFFA8141C, 0xFFE8302A, 0xFF2A3A5A,
@@ -2342,6 +2351,25 @@ object PresetLibrary {
                 effects = EffectStack(
                     postProcessing = PostProcessingParams(enabled = true, grain = 20, grainKind = GrainKind.FILM, vignette = 30),
                     halation = HalationParams(enabled = true, threshold = 50, radius = 40, strength = 160),
+                ),
+            ),
+        ),
+        pixel(
+            "infrared",
+            PresetStore.CATEGORY_COLOR,
+            // False-colour film: dithered onto teal and crimson-to-pink, the lights haloed in pink, on
+            // fine grain. No gradient map: remapping a picture Flaresmith already coloured flattened it. The half of Flaresmith's look of the same name.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.ATKINSON,
+                colorMode = ColorMode.SOURCE,
+                paletteId = "palette.oxide",
+                paletteOverride = AEROCHROME,
+                colorDistance = ColorDistance.OKLAB,
+                contrast = 1.1f,
+                effects = EffectStack(
+                    postProcessing = PostProcessingParams(enabled = true, grain = 16, grainKind = GrainKind.FILM, vignette = 20),
+                    halation = HalationParams(enabled = true, threshold = 50, radius = 35, strength = 130, color = 0xFFFF4A8A.toInt()),
                 ),
             ),
         ),
