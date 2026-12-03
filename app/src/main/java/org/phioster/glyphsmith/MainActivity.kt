@@ -34,6 +34,9 @@ class MainActivity : ComponentActivity() {
 
         /** The base comes coloured by the sender and is to be shown as it is. */
         const val EXTRA_AS_SENT = "org.phioster.glyphsmith.extra.AS_SENT"
+
+        /** The picture is finished, light and all: open it as the picture, so a look renders the whole of it. */
+        const val EXTRA_WHOLE = "org.phioster.glyphsmith.extra.WHOLE"
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -50,6 +53,7 @@ class MainActivity : ComponentActivity() {
         val frames = IntentCompat.getParcelableArrayListExtra(intent, EXTRA_FRAMES, Uri::class.java).orEmpty()
         model.receiveShared(
             uri, base, frames, intent.getIntExtra(EXTRA_LOOP_MS, 0), intent.getBooleanExtra(EXTRA_AS_SENT, false),
+            whole = intent.getBooleanExtra(EXTRA_WHOLE, false),
         )
     }
 

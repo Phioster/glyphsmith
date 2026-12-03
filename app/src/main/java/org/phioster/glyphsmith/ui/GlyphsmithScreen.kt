@@ -701,6 +701,8 @@ private fun EditTargetRow(names: List<String>, editing: Int, onSelect: (Int) -> 
         Text("edit", color = Term.InkDim, style = MaterialTheme.typography.bodySmall)
         TerminalChip(label = "base", selected = editing < 0, onClick = { onSelect(-1) })
         names.forEachIndexed { index, name ->
+            // The picture as sent only stands in until a look is chosen; there is nothing to edit on it.
+            if (name == org.phioster.glyphsmith.render.Layers.HANDED_PICTURE) return@forEachIndexed
             TerminalChip(label = name, selected = index == editing, onClick = { onSelect(index) })
         }
     }

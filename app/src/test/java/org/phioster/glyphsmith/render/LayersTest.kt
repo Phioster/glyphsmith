@@ -117,6 +117,17 @@ class LayersTest {
     }
 
     @Test
+    fun `a whole picture handed over takes the earlier light and coloured picture away and keeps the rest`() {
+        val own = Layer(name = "picture 1", image = "a")
+        val settings = Layer(name = Layers.HANDED_LIGHT)
+        val sent = Layer(name = Layers.HANDED_PICTURE, image = "b", asIs = true)
+        val light = Layer(name = Layers.HANDED_LIGHT, image = "c")
+
+        // A layer that only shares the name but has no picture is the user's own and stays.
+        assertEquals(listOf(own, settings), Layers.withoutHanded(listOf(own, settings, sent, light)))
+    }
+
+    @Test
     fun `changing a layer's settings ends showing it as it is, and leaving them alone does not`() {
         val light = Layer(name = Layers.HANDED_LIGHT, image = "a", asIs = true)
         val settings = RenderSettings(layers = listOf(light))

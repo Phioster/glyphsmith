@@ -391,10 +391,26 @@ class GlyphsmithViewModel(app: Application) : AndroidViewModel(app) {
      * gets that picture loaded, whatever was open: the light belongs on it and on nothing else.
      * Without one, the shared picture is a layer over the open picture, or the picture itself.
      */
-    fun receiveShared(uri: Uri, base: Uri?, frames: List<Uri> = emptyList(), loopMs: Int = 0, asSent: Boolean = false) {
+    fun receiveShared(
+        uri: Uri,
+        base: Uri?,
+        frames: List<Uri> = emptyList(),
+        loopMs: Int = 0,
+        asSent: Boolean = false,
+        whole: Boolean = false,
+    ) {
         // A sender that has coloured the picture itself wants it seen that way first.
         val sent = base.takeIf { asSent }
         when {
+            // Light already in the picture: it becomes the picture, and light handed over before
+            // goes, or it would lie over the new picture twice.
+            whole -> viewModelScope.launch {
+                if (!loadStill(uri)) return@launch
+                val params = _state.value.params
+                val kept = Layers.withoutHanded(params.layers)
+                if (kept.size != params.layers.size) updateParams(params.copy(layers = kept))
+                _state.value = _state.value.copy(status = "picture received · light and all")
+            }
             base != null -> viewModelScope.launch {
                 if (!loadStill(base)) return@launch
                 val message = runCatching { addPictureLayer(uri, light = true, frames = frames, loopMs = loopMs, asSent = sent) }
