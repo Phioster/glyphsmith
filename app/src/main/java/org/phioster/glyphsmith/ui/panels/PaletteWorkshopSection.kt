@@ -138,19 +138,21 @@ fun PaletteWorkshopSection(
             }
         }
 
-        // one row of short commands
+        // two rows of three, so every label is whole
         Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TerminalButton("+", enabled = stops.size < MAX_STOPS, modifier = Modifier.weight(1f), onClick = {
+            TerminalButton("+ add", enabled = stops.size < MAX_STOPS, modifier = Modifier.weight(1f), onClick = {
                 val c = PaletteWorkshop.added(Oklch.of(stops[sel]).h + 30f, Oklch.of(stops[sel]).l)
                 commit(stops + c, lockList + false, c)
             })
             TerminalButton("even", modifier = Modifier.weight(1f), onClick = { onStops(PaletteWorkshop.equalize(stops, lockList)) })
             TerminalButton("ramp", modifier = Modifier.weight(1f), onClick = { onStops(PaletteWorkshop.ramp(stops, lockList)) })
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             TerminalButton("mix", modifier = Modifier.weight(1f), onClick = {
                 onStops(Stops(Palettes.shuffle(stops, lockList, Random.Default), lockList))
             })
-            TerminalButton("rand", modifier = Modifier.weight(1f), onClick = { onStops(PaletteWorkshop.random(stops, lockList, Random.Default)) })
-            TerminalButton("img", modifier = Modifier.weight(1f), onClick = { onFromImage(stops.size) })
+            TerminalButton("random", modifier = Modifier.weight(1f), onClick = { onStops(PaletteWorkshop.random(stops, lockList, Random.Default)) })
+            TerminalButton("from img", modifier = Modifier.weight(1f), onClick = { onFromImage(stops.size) })
         }
 
         Plane(
@@ -197,7 +199,7 @@ fun PaletteWorkshopSection(
                         if (!lockList[sel]) commit(stops.toMutableList().also { it[sel] = c or (0xFF shl 24) }, lockList, c or (0xFF shl 24))
                     })
                     TerminalButton(
-                        label = if (lockList[sel]) "■ locked" else "□ lock",
+                        label = if (lockList[sel]) "locked" else "lock",
                         accent = if (lockList[sel]) Term.Amber else Term.Ink,
                         onClick = { onStops(Stops(stops, lockList.toMutableList().also { it[sel] = !it[sel] })) },
                     )
