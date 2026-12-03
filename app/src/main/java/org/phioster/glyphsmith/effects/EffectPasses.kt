@@ -53,6 +53,7 @@ internal object EffectPasses {
         EffectId.DITHER -> BlueNoiseDither.pass
         EffectId.GLOW -> EpsilonGlow.pass
         EffectId.HALATION -> Halation.pass
+        EffectId.FRAME -> InstantFrame.pass
         EffectId.CONTOUR -> ContourLines.pass
         EffectId.ANALOG -> AnalogError.pass
         EffectId.WARP -> CrtWarp.pass

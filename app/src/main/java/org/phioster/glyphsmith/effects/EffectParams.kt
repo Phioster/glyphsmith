@@ -209,6 +209,9 @@ enum class EffectId(val wireId: String, val label: String) {
     HONEYCOMB("effect.honeycomb-screen", "honeycomb screen"),
     PETROL("effect.petrol-sheen", "petrol sheen"),
     CRUMPLED("effect.crumpled-print", "crumpled print"),
+
+    // Last of all: the card the finished print is mounted in.
+    FRAME("effect.instant-frame", "instant frame"),
 }
 
 /**
@@ -254,6 +257,7 @@ data class EffectStack(
     val crumpledPrint: CrumpledPrintParams = CrumpledPrintParams(),
     val halation: HalationParams = HalationParams(),
     val gradientMap: GradientMapParams = GradientMapParams(),
+    val instantFrame: InstantFrameParams = InstantFrameParams(),
     val order: List<EffectId> = EffectId.entries.toList(),
 ) {
     /**
