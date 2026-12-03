@@ -160,6 +160,12 @@ class DitherRegressionTest {
         DitherMode.ORB_DIFFUSE to "8eb16b35408f32fd",
         // Pinned on its first build; every other style was confirmed unchanged in the same run.
         DitherMode.TRIAD_GRID to "91c914fed12ec30b",
+        // Woodcut, pinned on its first build (2026-12-03); all other styles unchanged in that run.
+        DitherMode.WOODCUT_PARALLEL to "fba85c3ebb699ff0",
+        DitherMode.WOODCUT_CONTOUR to "c617cb5b1517844c",
+        DitherMode.WOODCUT_CROSSHATCH to "f0acff10de3196d9",
+        DitherMode.WOODCUT_OUTLINE to "d42bed0c93203e37",
+        DitherMode.WOODCUT_BLOCK to "d27681d58f530bb2",
     )
 
     @Test

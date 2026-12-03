@@ -66,6 +66,7 @@ class PresetCategoryTest {
             DitherCategory.PATTERNED to PresetStore.CATEGORY_PATTERN,
             DitherCategory.SPECIAL to PresetStore.CATEGORY_PATTERN,
             DitherCategory.POLYGON to PresetStore.CATEGORY_GEOMETRY,
+            DitherCategory.WOODCUT to PresetStore.CATEGORY_PRINT,
             DitherCategory.GLITCH to PresetStore.CATEGORY_GLITCH,
             DitherCategory.BASIC to PresetStore.CATEGORY_CUSTOM,
         )

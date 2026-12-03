@@ -83,6 +83,10 @@ class DitherAlgorithmTest {
             return !Regions.quantise(mode, ramp, cols, rows, levels, low)
                 .contentEquals(Regions.quantise(mode, ramp, cols, rows, levels, high))
         }
+        if (mode.category == DitherCategory.WOODCUT) {
+            return !Woodcut.quantise(mode, ramp, cols, rows, levels, low)
+                .contentEquals(Woodcut.quantise(mode, ramp, cols, rows, levels, high))
+        }
 
         return (0 until 24).any { y ->
             (0 until 24).any { x ->

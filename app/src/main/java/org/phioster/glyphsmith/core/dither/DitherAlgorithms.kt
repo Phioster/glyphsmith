@@ -158,5 +158,10 @@ internal object DitherAlgorithms {
         )
 
         DitherMode.CAMO -> Precomputed(periodLabel = "cell size", flattensRegions = true)
+
+        // Woodcut reads a softened picture and its edges, so it resolves the whole grid at once.
+        DitherMode.WOODCUT_PARALLEL, DitherMode.WOODCUT_CONTOUR, DitherMode.WOODCUT_CROSSHATCH,
+        DitherMode.WOODCUT_OUTLINE, DitherMode.WOODCUT_BLOCK,
+        -> Precomputed(periodLabel = "line spacing", densityLabel = "line weight")
     }
 }
