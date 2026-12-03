@@ -188,6 +188,23 @@ object PresetLibrary {
     ).map { it.toInt() }
 
     /** Black into blood red, with only the very brightest left pale: a ramp, mapped by brightness. */
+    /** Grave violet up to bone with three wine reds, for the dark fantasy look; read per colour, so reds stay red. */
+    private val GRAVE = listOf(
+        0xFF040208, 0xFF1A1028, 0xFF3A2650, 0xFF5A4272, 0xFF7E6494, 0xFFA890B4, 0xFFE4D6C0,
+        0xFF3A1024, 0xFF62203C, 0xFF8A3E58,
+    ).map { it.toInt() }
+
+    /** What a cheap flash leaves of a party: black, skin from shadow to blown white, hot reds, one cold shadow. */
+    private val FLASH_PARTY = listOf(
+        0xFF000000, 0xFF1A1210, 0xFF3E2A24, 0xFF6E4A3C, 0xFFA87A64, 0xFFE0B8A0, 0xFFFFF0E4, 0xFFFFFFFF,
+        0xFF5A0A10, 0xFFA8141C, 0xFFE8302A, 0xFF2A3A5A,
+    ).map { it.toInt() }
+
+    /** Deep teal into acid green, as Flaresmith's "xeno". */
+    private val XENO = listOf(
+        0xFF010305, 0xFF05201E, 0xFF0F7462, 0xFF3CC060, 0xFF7CE83A, 0xFFE8FFE8,
+    ).map { it.toInt() }
+
     private val BLOOD = listOf(
         0xFF000000, 0xFF120003, 0xFF3A0508, 0xFF7A0A10, 0xFFC8181C, 0xFFFF6A50, 0xFFFFE8D8,
     ).map { it.toInt() }
@@ -2247,6 +2264,63 @@ object PresetLibrary {
                 effects = EffectStack(
                     tint = TintParams(enabled = true, color = 0xFFFF9E4D.toInt(), amount = 8),
                     glow = GlowParams(enabled = true, threshold = 70, radius = 80, intensity = 220),
+                ),
+            ),
+        ),
+        pixel(
+            "dark fantasy",
+            PresetStore.CATEGORY_COLOR,
+            // An old tale's illustration by night: grave violets up to bone, a cold bloom on what is
+            // lit and the corners sunk into black.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.STUCKI,
+                colorMode = ColorMode.SOURCE,
+                paletteId = "palette.oxide",
+                paletteOverride = GRAVE,
+                colorDistance = ColorDistance.OKLAB,
+                ditherStrength = 65,
+                contrast = 1.1f,
+                effects = EffectStack(
+                    postProcessing = PostProcessingParams(enabled = true, grain = 14, grainKind = GrainKind.FILM, vignette = 25),
+                    glow = GlowParams(enabled = true, threshold = 50, radius = 120, intensity = 320),
+                ),
+            ),
+        ),
+        pixel(
+            "alien core",
+            PresetStore.CATEGORY_COLOR,
+            // Something not from here, glowing: teal shadows, acid-green lights, an oily sheen over
+            // it all and the colours slipping apart at the edges.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.BAYER_4,
+                colorMode = ColorMode.PALETTE,
+                paletteId = "palette.oxide",
+                paletteOverride = XENO,
+                contrast = 1.15f,
+                effects = EffectStack(
+                    chromatic = ChromaticParams(enabled = true, maxDisplace = 3),
+                    glow = GlowParams(enabled = true, threshold = 55, radius = 120, intensity = 420),
+                    petrolSheen = PetrolSheenParams(enabled = true, amount = 30, scale = 45, darks = 60, hue = 90),
+                ),
+            ),
+        ),
+        pixel(
+            "indie sleaze",
+            PresetStore.CATEGORY_COLOR,
+            // A party shot with a cheap flash around 2008: the colours as they were, hard contrast,
+            // blown-out highlights blooming, heavy grain and dark corners.
+            RenderSettings(
+                cellSize = 2,
+                ditherMode = DitherMode.ATKINSON,
+                colorMode = ColorMode.SOURCE,
+                paletteId = "palette.oxide",
+                paletteOverride = FLASH_PARTY,
+                contrast = 1.2f,
+                effects = EffectStack(
+                    postProcessing = PostProcessingParams(enabled = true, saturation = 115, grain = 30, grainKind = GrainKind.FILM, vignette = 45),
+                    glow = GlowParams(enabled = true, threshold = 75, radius = 60, intensity = 240),
                 ),
             ),
         ),

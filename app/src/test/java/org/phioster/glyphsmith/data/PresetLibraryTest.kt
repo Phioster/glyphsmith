@@ -160,6 +160,9 @@ class PresetLibraryTest {
         backrooms|COLOR|PurePixel|FLOYD_STEINBERG
         game boy camera|COLOR|PurePixel|BAYER_4
         akahana|COLOR|PurePixel|BAYER_4
+        dark fantasy|COLOR|PurePixel|STUCKI
+        alien core|COLOR|PurePixel|BAYER_4
+        indie sleaze|COLOR|PurePixel|ATKINSON
         analog horror|GLITCH|PurePixel|FLOYD_STEINBERG
         giallo|COLOR|PurePixel|FLOYD_STEINBERG
         weirdcore|GLITCH|PurePixel|BAYER_4
@@ -373,12 +376,14 @@ class PresetLibraryTest {
      *   locally: without them the library hashed to the previous digest exactly.
      * - `white line cut` and its ember twin went to cell size 1 and line spacing 6, to keep the
      *   fine edges of the approved draft. Only those two presets changed.
+     * - `dark fantasy`, `alien core` and `indie sleaze` (2026-12-03) joined, each the Glyphsmith
+     *   half of a Flaresmith look of the same name. Only inserted: no other preset changed.
      *
      * If this fails, do the diff. A hash pasted in from the failure message is a test that has
      * been switched off, and the thing it was switched off for is a preset that quietly renders
      * differently.
      */
-    private val digest = "029dc8520a0b9c68718567dfa1c8f4ac6a669fa57c0b53a83a247fc3531ce605"
+    private val digest = "8ae01005ef423ede143d22e79cddbb41ee9c7003d8472ab9a3afd12638600736"
 
     @Test
     fun `the shipped library is exactly the library that shipped`() {
@@ -418,8 +423,8 @@ class PresetLibraryTest {
     /** Counted separately from the fingerprint so a miscount says so in one number. */
     @Test
     fun `the library is the size it was`() {
-        assertEquals("built-in presets", 166, presets.size)
-        assertEquals("curated presets", 160, curated.size)
+        assertEquals("built-in presets", 169, presets.size)
+        assertEquals("curated presets", 163, curated.size)
         assertEquals("bench presets", 6, lab.size)
     }
 
